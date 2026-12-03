@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projeto acadêmico interativo sobre ressonância magnética, o efeito projétil e o caso Michael Colombini, Westchester Medical Center, 2001.">
+<title>Efeito Projétil | Segurança em Ressonância Magnética</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--navy:#10243a;--navy2:#183b57;--blue:#397ca5;--cyan:#8fd2ee;--sky:#e1f0f7;--pale:#f3f7fa;--ink:#203246;--muted:#617487;--line:#dbe5ec;--white:#fff;--gold:#e8bd69;--shadow:0 18px 48px rgba(16,36,58,.10)}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+h1,h2,h3,h4{font-family:Manrope,sans-serif;line-height:1.17;color:var(--navy);margin:0 0 15px}
+h1{font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.055em}
+h2{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.04em}
+h3{font-size:1.25rem}
+p{margin:0 0 15px}
+a{color:var(--blue)}
+.container{width:min(1140px,calc(100% - 42px));margin:auto}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:13px}
+.muted{color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font:800 .95rem Manrope;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brandmark{width:34px;height:34px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.navlinks{display:flex;gap:17px;align-items:center}
+.navlinks a{font-size:.8rem;font-weight:700;text-decoration:none;color:#506579}
+.navlinks a:hover{color:var(--blue)}
+.menu{display:none;border:0;border-radius:10px;background:var(--pale);padding:9px 12px;font-size:1.15rem}
+.hero{background:radial-gradient(circle at 78% 22%,rgba(143,210,238,.25),transparent 28%),linear-gradient(125deg,#10243a,#173d5b 58%,#28688b);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:570px;height:570px;border:1px solid #ffffff22;border-radius:50%;right:-180px;top:-260px;box-shadow:0 0 0 60px #ffffff08,0 0 0 120px #ffffff06}
+.hero-grid{min-height:620px;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:75px 0;position:relative;z-index:1}
+.hero h1{color:#fff;margin:14px 0 20px}
+.hero p{color:#d6e7f0;max-width:620px;font-size:1.06rem}
+.hero .eyebrow{color:#a9ddf3}
+.pill{display:inline-flex;border:1px solid #ffffff44;border-radius:99px;padding:7px 13px;color:#e1f2fa;font-size:.78rem;font-weight:700}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:700 .9rem 'DM Sans';cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:white;color:var(--navy)}
+.btn-outline{background:transparent;color:white;border:1px solid #ffffff66}
+.btn-blue{background:var(--blue);color:white}
+.hero-art{min-height:360px;display:grid;place-items:center;position:relative}
+.hero-scanner{width:300px;height:235px;border:22px solid #c6dbe7;border-radius:48%;background:radial-gradient(circle,#10243a 0 40%,#2b5874 41% 51%,#dceaf1 52% 61%,#83b3ce 62% 67%,transparent 68%);box-shadow:0 25px 80px #0005;position:relative}
+.hero-scanner:before{content:"";position:absolute;width:75%;height:28%;background:#a8c7d8;left:12%;bottom:-35px;border-radius:10px}
+.hero-scanner:after{content:"CAMPO MAGNÉTICO";position:absolute;top:-54px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#d5f0fc;font-size:.72rem;letter-spacing:.15em;font-weight:800}
+.hero-orbit{position:absolute;width:390px;height:390px;border:1px dashed #c7e9f8aa;border-radius:50%;animation:spin 28s linear infinite}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;width:10px;height:10px;background:#c7efff;border-radius:50%;box-shadow:0 0 20px #c7efff}
+.hero-orbit:before{top:45px;left:48px}.hero-orbit:after{right:25px;bottom:80px}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:88px 0}
+.section-head{max-width:780px;margin-bottom:36px}
+.section-head p{color:var(--muted);font-size:1.03rem}
+.intro-grid,.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:var(--shadow)}
+.icon{width:45px;height:45px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}
+.card p{color:var(--muted);margin-bottom:0}
+.callout{background:#eaf4f9;border-left:4px solid var(--blue);border-radius:0 15px 15px 0;padding:19px 21px;margin-top:22px;color:#38536a}
+.science{background:var(--pale)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 15px;font:700 .86rem 'DM Sans';cursor:pointer;color:var(--navy)}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.tab-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;min-height:170px;box-shadow:var(--shadow)}
+.tab-panel p{color:var(--muted)}
+.fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+.mini-fact{background:white;border:1px solid var(--line);padding:18px;border-radius:15px}
+.mini-fact b{display:block;color:var(--blue);font:800 1.1rem Manrope;margin-bottom:5px}
+.mini-fact span{font-size:.88rem;color:var(--muted)}
+.machine-section{background:#10243a;color:white}
+.machine-section h2,.machine-section h3{color:white}
+.machine-section .section-head p{color:#c7d9e5}
+.machine-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.machine-stage{min-height:390px;border-radius:24px;background:radial-gradient(circle at 50% 50%,#285776,#17354f 70%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff20}
+.mri{width:290px;height:250px;border:27px solid #c8dce7;border-radius:48%;background:radial-gradient(circle,#10243a 0 48%,#4b7892 49% 56%,#d7e7ef 57% 64%,#8cb6ce 65% 70%,transparent 71%);position:relative;z-index:2;box-shadow:0 20px 55px #0006}
+.mri:before{content:"";position:absolute;width:78%;height:27px;background:#b4cedc;left:11%;bottom:-48px;border-radius:8px}
+.mri:after{content:"";position:absolute;inset:12px;border:2px dashed #8fd2ee66;border-radius:50%;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.94);opacity:.35}}
+.tabletop{position:absolute;width:330px;height:13px;background:#dcebf2;left:50%;bottom:64px;transform:translateX(-50%);border-radius:8px;z-index:3;transition:transform 1.3s ease}
+.patient{position:absolute;width:92px;height:16px;background:#e5c7a5;left:50%;bottom:78px;transform:translateX(-50%);border-radius:18px 20px 10px 10px;z-index:4;transition:transform 1.3s ease}
+.patient:before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#e5c7a5;left:-17px;top:-4px}
+.machine-stage.scanning .tabletop{transform:translate(-50%,-68px)}
+.machine-stage.scanning .patient{transform:translate(-50%,-68px)}
+.field-ring{position:absolute;width:350px;height:350px;border:2px dashed #9edcf5aa;border-radius:50%;animation:spin 16s linear infinite;z-index:1}
+.field-ring:before,.field-ring:after{content:"";position:absolute;width:12px;height:12px;background:#bcecff;border-radius:50%;box-shadow:0 0 18px #bcecff}
+.field-ring:before{top:38px;left:68px}.field-ring:after{bottom:45px;right:35px}
+.ferro-cylinder{position:absolute;width:25px;height:75px;border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,#87939c,#eef3f5,#78848d);right:8%;bottom:85px;z-index:5;transition:all 1.5s ease;box-shadow:0 6px 15px #0005}
+.ferro-cylinder:before{content:"";position:absolute;left:5px;top:-9px;width:15px;height:10px;border-radius:4px;background:#aeb9c0}
+.machine-stage.demo .ferro-cylinder{right:calc(50% - 12px);bottom:170px;transform:rotate(68deg) scale(1.06)}
+.stage-label{position:absolute;top:20px;left:22px;color:#d9eff9;font-size:.72rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase}
+.stage-caption{position:absolute;bottom:18px;left:20px;right:20px;text-align:center;color:#d7e9f2;font-size:.78rem}
+.machine-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.machine-copy{background:#183851;border:1px solid #ffffff20;border-radius:20px;padding:27px}
+.machine-copy p{color:#c9dbe6}
+.machine-copy ul{padding-left:20px;color:#d7e7ef}
+.warning{color:#ffdf9b;font-size:.87rem;margin-top:15px}
+.case{background:#fff}
+.case-banner{background:linear-gradient(120deg,#10243a,#214f6d);border-radius:24px;padding:34px;color:white;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.case-banner h3{color:white;font-size:1.55rem;margin:8px 0}
+.case-banner p{color:#d0e0ea;margin:0;max-width:700px}
+.case-year{font:800 4rem Manrope;color:#a8d9f0;white-space:nowrap}
+.case-story{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.story-card{border:1px solid var(--line);border-radius:19px;padding:25px}
+.story-card p{color:var(--muted)}
+.story-card.emphasis{background:var(--pale)}
+.timeline-section{background:#f3f7fa}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.time-btn{border:1px solid var(--line);background:white;border-radius:15px;padding:16px;text-align:left;cursor:pointer;min-height:130px;transition:.2s}
+.time-btn b{display:block;color:var(--blue);font:800 1.08rem Manrope;margin-bottom:8px}
+.time-btn span{font-size:.82rem;color:var(--muted)}
+.time-btn.active{background:var(--navy);border-color:var(--navy);transform:translateY(-3px)}
+.time-btn.active b,.time-btn.active span{color:white}
+.timeline-detail{margin-top:16px;background:white;border:1px solid var(--line);border-radius:17px;padding:23px;min-height:145px}
+.timeline-detail p{color:var(--muted);margin:0}
+.management{background:#fff}
+.management-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.manage-card{padding:22px;border-radius:17px;background:var(--pale);border:1px solid var(--line)}
+.manage-card .number{font:800 1.6rem Manrope;color:var(--blue)}
+.manage-card p{color:var(--muted);font-size:.92rem;margin:0}
+.safety{background:#10243a;color:white}
+.safety h2,.safety h3{color:white}
+.safety .section-head p{color:#c7d9e5}
+.safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.safety-card{background:#1a3a55;border:1px solid #ffffff20;border-radius:17px;padding:22px}
+.safety-card .num{font:800 1.6rem Manrope;color:#9bd3ec}
+.safety-card p{color:#c9dbe6;font-size:.92rem;margin:0}
+.classification{margin-top:22px;background:#234861;padding:22px;border-radius:17px;color:#dbeaf2}
+.classification b{color:white}
+.quiz-section{background:var(--pale)}
+.quiz-wrap{background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+.progress{height:8px;background:#e2eaf0;border-radius:9px;overflow:hidden;margin-bottom:24px}
+.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.question{font:700 1.2rem Manrope;color:var(--navy);margin-bottom:16px}
+.answers{display:grid;gap:10px}
+.answer{border:1px solid var(--line);border-radius:12px;background:white;padding:13px 15px;text-align:left;font:600 .92rem 'DM Sans';cursor:pointer;color:var(--ink)}
+.answer:hover:not(:disabled){border-color:var(--blue);background:#f5fafc}
+.answer.correct{background:#e5f5eb;border-color:#6bb987}
+.answer.wrong{background:#fff0ed;border-color:#df8d7d}
+.feedback{margin-top:17px;color:var(--muted);min-height:48px}
+.quiz-controls{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.team{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.member{border:1px solid var(--line);border-radius:16px;padding:19px;background:white}
+.member b{display:block;font:700 .98rem Manrope;color:var(--navy);margin-bottom:5px}
+.member span{font-size:.84rem;color:var(--blue);font-weight:700}
+.conclusion{background:linear-gradient(125deg,#10243a,#1c4b6b);color:white}
+.conclusion h2,.conclusion h3{color:white}
+.conclusion .section-head p{color:#d0e1eb}
+.conclusion-box{border:1px solid #ffffff30;background:#ffffff0c;border-radius:22px;padding:30px}
+.conclusion-box p{color:#e1edf4;font-size:1.02rem}
+.conclusion-highlight{font:800 clamp(1.3rem,3vw,2rem) Manrope;color:#b9e3f5;margin-top:22px}
+.sources{background:#f3f7fa}
+.source-list{display:grid;gap:12px}
+.source{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 20px}
+.source a{font-weight:700;text-decoration:none}
+.source small{display:block;color:var(--muted);margin-top:5px}
+.footer{background:#0b1c2d;color:#cbdce7;padding:30px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.footer a{color:#b6e1f5;text-decoration:none}
+.reveal{opacity:0;transform:translateY(15px);transition:.6s}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:18px 22px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.menu{display:block}.hero-grid,.machine-layout{grid-template-columns:1fr}.hero-grid{padding:60px 0}.hero-art{min-height:300px}.timeline{grid-template-columns:repeat(2,1fr)}.management-grid,.safety-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){section{padding:66px 0}.container{width:min(100% - 30px,1140px)}.intro-grid,.two-col,.case-story{grid-template-columns:1fr}.fact-row{grid-template-columns:1fr}.case-banner{align-items:flex-start;flex-direction:column}.case-year{font-size:3rem}.timeline{grid-template-columns:1fr 1fr}.management-grid,.safety-grid,.team-grid{grid-template-columns:1fr}.machine-stage{min-height:320px}.mri{width:230px;height:200px;border-width:22px}.field-ring{width:285px;height:285px}.tabletop{width:270px}.quiz-wrap{padding:20px}.hero-scanner{width:245px;height:195px}.hero-orbit{width:310px;height:310px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="container nav">
+  <a class="brand" href="#inicio"><span class="brandmark">RM</span> SEGURANÇA EM RESSONÂNCIA</a>
+  <button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+  <nav class="navlinks" id="navlinks">
+   <a href="#introducao">Introdução</a><a href="#ressonancia">Como funciona</a><a href="#simulacao">Simulação</a><a href="#caso">Caso Michael</a><a href="#gestao">Gestão</a><a href="#prevencao">Prevenção</a><a href="#quiz">Quiz</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div class="container hero-grid">
+  <div>
+   <span class="pill">PROJETO ACADÊMICO · GESTÃO DE TECNOLOGIAS EM SAÚDE</span>
+   <div class="eyebrow" style="margin-top:24px">Segurança do paciente e tecnologia</div>
+   <h1>Quando a força invisível se torna um risco.</h1>
+   <p>O efeito projétil na ressonância magnética e o caso de Michael Colombini, ocorrido em 2001 no Westchester Medical Center: uma reflexão sobre tecnologia, responsabilidade e segurança.</p>
+   <div class="hero-actions"><a class="btn btn-light" href="#caso">Conhecer a história ↓</a><a class="btn btn-outline" href="#simulacao">Explorar a máquina</a></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustração estilizada de um equipamento de ressonância magnética">
+   <div class="hero-orbit"></div><div class="hero-scanner"></div>
+  </div>
+ </div>
+</section>
+
+<section id="introducao">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">01 · Introdução</div><h2>Uma tecnologia essencial, que exige segurança rigorosa</h2><p>A ressonância magnética (RM) é um método de diagnóstico por imagem que permite visualizar estruturas internas do corpo com grande detalhamento. Por não utilizar radiação ionizante, é frequentemente percebida como um exame seguro. Entretanto, isso não significa ausência de riscos.</p></div>
+  <div class="intro-grid">
+   <article class="card reveal"><div class="icon">🧲</div><h3>O campo magnético está sempre presente</h3><p>Na maioria dos equipamentos clínicos com magneto supercondutor, o campo magnético principal permanece ativo continuamente, mesmo quando nenhum exame está sendo realizado. Por isso, a sala exige controle permanente de acesso e de objetos.</p></article>
+   <article class="card reveal"><div class="icon">🛡️</div><h3>Segurança é parte do procedimento</h3><p>A segurança depende de triagem, identificação de riscos, equipamentos compatíveis, profissionais capacitados, comunicação clara e cumprimento dos protocolos institucionais. A tecnologia só é segura quando seu ambiente também é gerenciado.</p></article>
+  </div>
+  <div class="callout reveal"><b>Pergunta norteadora:</b> Como um exame considerado seguro pode se tornar fatal? O caso Michael Colombini mostra que o risco não estava na formação da imagem em si, mas na entrada de um objeto ferromagnético em uma área de campo magnético intenso, em um contexto de falhas de segurança.</div>
+ </div>
+</section>
+
+<section class="science" id="ressonancia">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">02 · Fundamentos da tecnologia</div><h2>Como funciona a ressonância magnética?</h2><p>A RM utiliza propriedades magnéticas dos núcleos de hidrogênio, abundantes na água e na gordura do corpo humano. O equipamento combina campos magnéticos e pulsos de radiofrequência para produzir sinais que são processados em imagens.</p></div>
+  <div class="tabs reveal" role="tablist">
+   <button class="tab active" data-tab="magneto">1. Campo principal</button><button class="tab" data-tab="radio">2. Radiofrequência</button><button class="tab" data-tab="gradientes">3. Gradientes</button><button class="tab" data-tab="imagem">4. Formação da imagem</button>
+  </div>
+  <div class="tab-panel reveal" id="tabPanel"><h3>Campo magnético principal (B₀)</h3><p>O magneto cria um campo magnético estático e intenso que orienta parcialmente os momentos magnéticos dos prótons de hidrogênio. Em sistemas supercondutores, esse campo geralmente permanece ligado continuamente. É também esse campo que pode exercer forças sobre objetos ferromagnéticos.</p></div>
+  <div class="fact-row reveal">
+   <div class="mini-fact"><b>Sem radiação ionizante</b><span>A RM não utiliza raios X para formar as imagens.</span></div>
+   <div class="mini-fact"><b>Campo magnético</b><span>O campo principal é medido em tesla (T).</span></div>
+   <div class="mini-fact"><b>Som elevado</b><span>Os gradientes produzem ruídos durante as sequências de imagem.</span></div>
+  </div>
+  <div class="callout reveal"><b>Importante:</b> “não utilizar radiação ionizante” não é sinônimo de “não apresentar riscos”. O campo magnético estático, os gradientes e a radiofrequência possuem riscos próprios e exigem medidas de segurança específicas.</div>
+ </div>
+</section>
+
+<section class="machine-section" id="simulacao">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow" style="color:#a9dff4">03 · Explore a tecnologia</div><h2>Veja uma representação interativa da RM</h2><p>A animação abaixo é esquemática e educativa. Ela demonstra o movimento da mesa e representa o campo magnético. Use os controles para explorar o equipamento e compreender por que objetos ferromagnéticos não podem entrar na sala.</p></div>
+  <div class="machine-layout">
+   <div>
+    <div class="machine-stage" id="machineStage">
+     <div class="stage-label">Representação didática · não está em escala</div>
+     <div class="field-ring"></div><div class="mri"></div><div class="tabletop"></div><div class="patient"></div><div class="ferro-cylinder" title="Objeto metálico ilustrativo"></div>
+     <div class="stage-caption" id="stageCaption">Equipamento em repouso · o campo magnético principal continua presente.</div>
+    </div>
+    <div class="machine-controls"><button class="btn btn-light" id="scanBtn">▶ Simular entrada da mesa</button><button class="btn btn-outline" id="fieldBtn">Ativar visualização do campo</button><button class="btn btn-outline" id="projectileBtn">Demonstrar atração magnética</button><button class="btn btn-outline" id="resetBtn">Reiniciar</button></div>
+   </div>
+   <aside class="machine-copy reveal">
+    <h3>O que observar?</h3>
+    <p><b>Magneto:</b> estrutura que gera o campo magnético principal.</p>
+    <p><b>Mesa:</b> posiciona o paciente e se desloca para o interior do equipamento.</p>
+    <p><b>Campo magnético:</b> não aparece a olho nu, mas pode exercer forças intensas sobre materiais ferromagnéticos.</p>
+    <p><b>Objeto metálico:</b> o cilindro ilustrativo representa um item incompatível. Em uma situação real, sua aproximação do magneto pode causar aceleração súbita e transformá-lo em projétil.</p>
+    <div class="warning">A simulação não reproduz o acidente nem representa forças reais. Não tente aproximar objetos metálicos de equipamentos de RM.</div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="case" id="caso">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">04 · Caso real · 2001</div><h2>A história de Michael Colombini</h2><p>O caso ocorrido no Westchester Medical Center, em Valhalla, Nova York, tornou-se uma referência histórica nas discussões sobre segurança em ressonância magnética.</p></div>
+  <div class="case-banner reveal"><div><span class="pill">WESTCHESTER MEDICAL CENTER · NOVA YORK</span><h3>Um exame de acompanhamento terminou em uma tragédia evitável</h3><p>Michael Colombini tinha seis anos e estava realizando um exame após uma cirurgia para retirada de um tumor cerebral benigno.</p></div><div class="case-year">2001</div></div>
+  <div class="case-story">
+   <article class="story-card reveal"><div class="eyebrow">Antes do acidente</div><h3>O contexto clínico</h3><p>De acordo com a decisão judicial publicada em 2005 e as notícias da época, Michael havia passado por uma cirurgia para remoção de um tumor cerebral benigno na semana anterior. A ressonância era um exame de acompanhamento. Durante o procedimento, a criança estava sedada e posicionada no equipamento.</p><p>A sedação exigia atenção à condição respiratória e ao fornecimento de oxigênio. Em determinado momento, o anestesiologista percebeu que Michael não estava recebendo oxigênio e chamou a equipe para verificar o suprimento.</p></article>
+   <article class="story-card emphasis reveal"><div class="eyebrow">O momento crítico</div><h3>A entrada do cilindro</h3><p>Uma enfermeira que passava pelo corredor, ao ouvir o pedido por oxigênio, entregou ao anestesiologista um cilindro portátil feito de metal ferromagnético. O cilindro foi atraído pelo magneto da ressonância, deslocou-se em direção ao equipamento e atingiu a cabeça e o rosto de Michael, que estava deitado no aparelho.</p><p>Michael sofreu ferimentos graves e morreu dois dias depois, em decorrência das lesões.</p></article>
+  </div>
+  <div class="callout reveal"><b>O ponto central da análise:</b> a necessidade urgente de oxigênio não eliminava a necessidade de verificar a compatibilidade do cilindro com o ambiente de RM. A resposta a uma emergência deve seguir um plano previamente estabelecido, com equipamentos apropriados e atendimento em área segura.</div>
+ </div>
+</section>
+
+<section class="timeline-section" id="cronologia">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">05 · Linha do tempo</div><h2>Entenda a sequência dos acontecimentos</h2><p>Selecione cada etapa para acompanhar a narrativa. A sequência abaixo resume os fatos descritos no registro judicial e nas reportagens contemporâneas.</p></div>
+  <div class="timeline reveal">
+   <button class="time-btn active" data-step="0"><b>01 · Histórico</b><span>Cirurgia e exame de acompanhamento</span></button>
+   <button class="time-btn" data-step="1"><b>02 · Preparação</b><span>Paciente sedado e posicionado</span></button>
+   <button class="time-btn" data-step="2"><b>03 · Intercorrência</b><span>Problema no fornecimento de oxigênio</span></button>
+   <button class="time-btn" data-step="3"><b>04 · Cilindro</b><span>Entrada de cilindro ferromagnético</span></button>
+   <button class="time-btn" data-step="4"><b>05 · Consequência</b><span>Impacto e falecimento dois dias depois</span></button>
+  </div>
+  <div class="timeline-detail reveal"><h3 id="timeTitle">01 · Histórico clínico</h3><p id="timeText">Michael, de seis anos, havia passado por cirurgia para retirada de um tumor cerebral benigno e retornou para realizar um exame de acompanhamento.</p></div>
+ </div>
+</section>
+
+<section class="management" id="gestao">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">06 · Gestão de tecnologias em saúde</div><h2>O que o caso revela sobre gestão de riscos?</h2><p>O acidente não deve ser entendido apenas como um erro isolado ou como uma falha do equipamento. Ele evidencia a importância de sistemas de trabalho capazes de antecipar riscos, controlar o ambiente e orientar a resposta a emergências.</p></div>
+  <div class="management-grid">
+   <article class="manage-card reveal"><div class="number">01</div><h3>Gestão de riscos</h3><p>Identificar perigos antes que atinjam pacientes e profissionais, avaliar probabilidade e gravidade e estabelecer barreiras preventivas.</p></article>
+   <article class="manage-card reveal"><div class="number">02</div><h3>Processos padronizados</h3><p>Manter protocolos claros para triagem, circulação de pessoas, entrada de materiais e atendimento de intercorrências.</p></article>
+   <article class="manage-card reveal"><div class="number">03</div><h3>Capacitação contínua</h3><p>Treinar não apenas a equipe de radiologia, mas também anestesia, enfermagem, transporte, limpeza e demais profissionais que possam acessar a área.</p></article>
+   <article class="manage-card reveal"><div class="number">04</div><h3>Infraestrutura segura</h3><p>Controlar acessos, sinalizar áreas de risco, organizar o fluxo de pacientes e manter recursos de emergência compatíveis com RM.</p></article>
+   <article class="manage-card reveal"><div class="number">05</div><h3>Comunicação efetiva</h3><p>Garantir que todos compreendam os riscos do ambiente e saibam a quem recorrer antes de levar qualquer item para a sala.</p></article>
+   <article class="manage-card reveal"><div class="number">06</div><h3>Aprendizado institucional</h3><p>Investigar incidentes e quase-erros, revisar protocolos e fortalecer uma cultura que priorize a segurança em vez de improvisações.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="safety" id="prevencao">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow" style="color:#a9dff4">07 · Prevenção</div><h2>Como evitar o efeito projétil?</h2><p>As medidas de prevenção devem ser aplicadas antes de qualquer pessoa ou objeto entrar nas áreas controladas do ambiente de ressonância magnética.</p></div>
+  <div class="safety-grid">
+   <article class="safety-card reveal"><div class="num">01</div><h3>Triagem rigorosa</h3><p>Verificar pacientes, acompanhantes e profissionais; perguntar sobre implantes, dispositivos, objetos metálicos e materiais que possam representar risco.</p></article>
+   <article class="safety-card reveal"><div class="num">02</div><h3>Acesso controlado</h3><p>Restringir a entrada às áreas controladas e permitir acesso somente a pessoas autorizadas e devidamente orientadas.</p></article>
+   <article class="safety-card reveal"><div class="num">03</div><h3>Equipamentos compatíveis</h3><p>Utilizar apenas cilindros, macas, monitores, cadeiras e acessórios identificados como adequados para as condições específicas de RM.</p></article>
+   <article class="safety-card reveal"><div class="num">04</div><h3>Treinamento</h3><p>Capacitar todos os profissionais envolvidos no cuidado e no apoio ao paciente sobre os riscos do campo magnético.</p></article>
+   <article class="safety-card reveal"><div class="num">05</div><h3>Plano de emergência</h3><p>Planejar previamente como retirar o paciente da área de risco e prestar atendimento em local seguro, utilizando recursos apropriados.</p></article>
+   <article class="safety-card reveal"><div class="num">06</div><h3>Conferência final</h3><p>Realizar checagem de pessoas, equipamentos e acessórios antes do acesso à sala do magneto, inclusive em situações urgentes.</p></article>
+  </div>
+  <div class="classification reveal"><b>Classificações de segurança em RM</b><br><br><b>MR Safe:</b> item que não apresenta riscos conhecidos resultantes da exposição a qualquer ambiente de RM definido.<br><br><b>MR Conditional:</b> item demonstrado como seguro em ambiente de RM dentro de condições específicas, que devem ser respeitadas.<br><br><b>MR Unsafe:</b> item que apresenta riscos inaceitáveis ao ser levado ao ambiente de RM.<br><br><small>Não se deve decidir pela aparência do objeto. A classificação e as condições de uso devem ser verificadas na identificação e documentação do fabricante.</small></div>
+ </div>
+</section>
+
+<section class="quiz-section" id="quiz">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">08 · Aprendizagem interativa</div><h2>Teste seus conhecimentos</h2><p>Responda às questões e confira as explicações para revisar os principais pontos do trabalho.</p></div>
+  <div class="quiz-wrap reveal">
+   <div class="quiz-top"><b id="qCount">Pergunta 1 de 6</b><b id="score">Acertos: 0</b></div>
+   <div class="progress"><span id="progressBar"></span></div>
+   <div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+   <div class="quiz-controls"><button class="btn btn-blue" id="restartBtn" style="display:none">Refazer quiz</button><button class="btn btn-blue" id="nextBtn" disabled>Próxima pergunta →</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="team" id="integrantes">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">09 · Identificação acadêmica</div><h2>Integrantes do grupo</h2><p>Trabalho desenvolvido para a disciplina de Gestão de Tecnologias em Saúde.</p></div>
+  <div class="team-grid reveal">
+   <div class="member"><b>Yasmim dos Santos Porto</b><span>RA: 302320093</span></div>
+   <div class="member"><b>Maria de Fátima da Silva Mascaro</b><span>RA: 302410306</span></div>
+   <div class="member"><b>Lislei Aparecida Lima</b><span>RA: 302320405</span></div>
+   <div class="member"><b>Gabriel Alves dos Santos</b><span>RA: 302320247</span></div>
+   <div class="member"><b>Aline Couto Maia</b><span>RA: 302320022</span></div>
+   <div class="member"><b>Luciana Marcondis</b><span>RA: 302320408</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="conclusion" id="conclusao">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow" style="color:#a9dff4">10 · Conclusão</div><h2>Quando a segurança falha, a tecnologia pode se tornar um perigo</h2><p>Considerações finais do trabalho</p></div>
+  <div class="conclusion-box reveal">
+   <p>A análise do caso Michael Colombini demonstra que a ressonância magnética, embora seja um método diagnóstico de grande importância e não utilize radiação ionizante, não está isenta de riscos. O campo magnético principal dos equipamentos pode permanecer ativo continuamente e exercer forças intensas sobre materiais ferromagnéticos, transformando objetos comuns em projéteis capazes de provocar lesões graves e fatais.</p>
+   <p>O acidente evidencia que a segurança não depende exclusivamente da tecnologia ou das características do aparelho, mas também da organização dos serviços de saúde, da capacitação dos profissionais, da comunicação entre as equipes, do controle de acesso e do cumprimento rigoroso dos protocolos. Em situações de emergência, a ausência de planejamento e a utilização de equipamentos incompatíveis podem ampliar os riscos em vez de solucioná-los.</p>
+   <p>Portanto, a Gestão de Tecnologias em Saúde possui papel fundamental na prevenção de eventos adversos, por meio da identificação de perigos, da padronização de processos, da manutenção de ambientes seguros e da educação permanente das equipes. O caso reforça que a segurança do paciente deve ser uma responsabilidade coletiva e incorporada a todas as etapas do cuidado.</p>
+   <div class="conclusion-highlight">Um exame só é seguro quando a tecnologia, os processos e as pessoas trabalham juntos para proteger a vida.</div>
+  </div>
+ </div>
+</section>
+
+<section class="sources" id="referencias">
+ <div class="container">
+  <div class="section-head reveal"><div class="eyebrow">11 · Referências</div><h2>Fontes para consulta</h2><p>As informações históricas do caso e os conceitos de segurança foram organizados com base nas fontes abaixo. Consulte os documentos originais para aprofundamento.</p></div>
+  <div class="source-list">
+   <div class="source reveal"><a href="https://law.justia.com/cases/new-york/appellate-division-second-department/2005/2005-10095.html" target="_blank" rel="noopener">New York Appellate Division (2005) — Colombini v. Westchester County Healthcare Corporation</a><small>Decisão judicial que descreve a sequência central do acidente e o contexto do exame.</small></div>
+   <div class="source reveal"><a href="https://abcnews.com/US/story?id=92745&page=" target="_blank" rel="noopener">ABC News / Associated Press — Boy, 6, Killed in Freak MRI Accident (31 jul. 2001)</a><small>Notícia contemporânea sobre o acidente, o histórico cirúrgico e o falecimento.</small></div>
+   <div class="source reveal"><a href="https://www.auntminnie.com/clinical-news/mri/article/15594133/settlement-details-released-in-29m-colombini-mri-suit" target="_blank" rel="noopener">AuntMinnie — Settlement details released in $2.9M Colombini MRI suit (2010)</a><small>Relato posterior sobre o acordo judicial e o contexto do acidente.</small></div>
+   <div class="source reveal"><a href="https://www.acr.org/-/media/ACR/Files/Radiology-Safety/MR-Safety/Manual-on-MR-Safety.pdf" target="_blank" rel="noopener">American College of Radiology — ACR Manual on MR Safety (2024)</a><small>Manual de referência sobre campos magnéticos, triagem, zonas de segurança, treinamento e prevenção de eventos.</small></div>
+   <div class="source reveal"><a href="https://pubs.rsna.org/doi/full/10.1148/radiol.241405" target="_blank" rel="noopener">Radiology / RSNA — American College of Radiology Manual on MR Safety: 2024 Update and Revisions</a><small>Artigo que apresenta as atualizações e os fundamentos das recomendações de segurança em RM.</small></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner"><div><b>EFEITO PROJÉTIL NA RESSONÂNCIA MAGNÉTICA</b><br><small>Material educativo acadêmico · Gestão de Tecnologias em Saúde</small></div><a href="#inicio">Voltar ao início ↑</a></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('show'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
+
+const tabContent={
+ magneto:['Campo magnético principal (B₀)','O magneto cria um campo magnético estático e intenso que orienta parcialmente os momentos magnéticos dos prótons de hidrogênio. Em sistemas supercondutores, esse campo geralmente permanece ligado continuamente. É também esse campo que pode exercer forças sobre objetos ferromagnéticos.'],
+ radio:['Pulsos de radiofrequência (B₁)','A radiofrequência transfere energia aos prótons e altera temporariamente sua condição magnética. Quando retornam ao equilíbrio, eles liberam sinais que são captados pelo sistema. A energia de radiofrequência também exige controle para evitar aquecimento excessivo e queimaduras.'],
+ gradientes:['Gradientes magnéticos','Os gradientes modificam o campo magnético de maneira controlada em diferentes direções. Essa variação permite localizar de onde vêm os sinais e construir imagens em cortes. A rápida comutação dos gradientes é responsável por parte do ruído característico do exame.'],
+ imagem:['Formação da imagem','As antenas recebem os sinais emitidos pelos tecidos. O computador processa esses sinais usando técnicas matemáticas e os transforma em imagens anatômicas. A qualidade depende, entre outros fatores, do protocolo, da região examinada e da cooperação ou imobilidade do paciente.']
+};
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const d=tabContent[btn.dataset.tab];document.getElementById('tabPanel').innerHTML='<h3>'+d[0]+'</h3><p>'+d[1]+'</p>';
+}));
+
+const stage=document.getElementById('machineStage'),caption=document.getElementById('stageCaption');
+document.getElementById('scanBtn').addEventListener('click',()=>{
+ stage.classList.toggle('scanning');
+ caption.textContent=stage.classList.contains('scanning')?'Mesa avançando para o interior do magneto. O campo magnético principal já está presente.':'Mesa retornou à posição inicial. O campo magnético continua presente.';
+});
+document.getElementById('fieldBtn').addEventListener('click',()=>{
+ stage.classList.toggle('field-on');
+ const ring=stage.querySelector('.field-ring');
+ ring.style.opacity=stage.classList.contains('field-on')?'1':'.25';
+ caption.textContent=stage.classList.contains('field-on')?'Linhas tracejadas representam simbolicamente o campo magnético.':'Visualização do campo reduzida; o campo real não é visível.';
+});
+document.getElementById('projectileBtn').addEventListener('click',()=>{
+ stage.classList.toggle('demo');
+ caption.textContent=stage.classList.contains('demo')?'Demonstração esquemática: um objeto ferromagnético pode ser atraído em direção ao magneto.':'Objeto ilustrativo retornou à posição inicial.';
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ stage.classList.remove('scanning','demo','field-on');stage.querySelector('.field-ring').style.opacity='.55';
+ caption.textContent='Equipamento em repouso · o campo magnético principal continua presente.';
+});
+
+const timelineData=[
+ ['01 · Histórico clínico','Michael, de seis anos, havia passado por cirurgia para retirada de um tumor cerebral benigno e retornou para realizar um exame de acompanhamento.'],
+ ['02 · Preparação do exame','Michael foi sedado pelo anestesiologista e colocado no equipamento de ressonância magnética. A sedação exigia monitoramento e fornecimento adequado de oxigênio.'],
+ ['03 · Intercorrência com oxigênio','Durante o procedimento, o anestesiologista percebeu que Michael não estava recebendo oxigênio e chamou os técnicos de RM para verificar o suprimento.'],
+ ['04 · Entrada do cilindro','Uma enfermeira que passava no corredor ouviu o pedido e entregou um cilindro de oxigênio feito de metal ferromagnético. O objeto foi atraído pelo magneto e atingiu a cabeça e o rosto da criança.'],
+ ['05 · Consequência','Michael sofreu ferimentos graves e morreu dois dias depois. O caso passou a ser amplamente citado em discussões sobre controle de acesso, triagem e segurança em RM.']
+];
+document.querySelectorAll('.time-btn').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const d=timelineData[+btn.dataset.step];document.getElementById('timeTitle').textContent=d[0];document.getElementById('timeText').textContent=d[1];
+}));
+
+const quiz=[
+ {q:'Qual é a principal característica do efeito projétil na RM?',a:['A emissão de raios X','A atração e o deslocamento de objetos ferromagnéticos pelo campo magnético','A vibração da mesa do equipamento'],c:1,e:'O campo magnético pode atrair objetos ferromagnéticos e acelerá-los em direção ao magneto.'},
+ {q:'Por que o campo magnético exige atenção mesmo quando o exame não está acontecendo?',a:['Porque em muitos equipamentos supercondutores ele permanece ativo continuamente','Porque é ligado apenas quando o paciente entra','Porque depende da iluminação da sala'],c:0,e:'O campo estático principal de muitos sistemas clínicos permanece ligado continuamente.'},
+ {q:'Por que Michael Colombini estava realizando uma ressonância?',a:['Para investigar uma fratura','Como acompanhamento após cirurgia de tumor cerebral benigno','Para realizar um exame odontológico'],c:1,e:'As fontes históricas descrevem o exame como acompanhamento após a cirurgia para retirada de tumor cerebral benigno.'},
+ {q:'Qual objeto foi levado para a sala e causou o acidente?',a:['Uma cadeira de rodas','Um cilindro de oxigênio de metal ferromagnético','Um telefone celular'],c:1,e:'O cilindro metálico foi atraído pelo magneto e atingiu Michael.'},
+ {q:'O que significa MR Conditional?',a:['Seguro em qualquer condição','Seguro somente quando condições específicas são respeitadas','Proibido em todos os ambientes'],c:1,e:'MR Conditional indica que o item pode ser usado somente dentro das condições estabelecidas.'},
+ {q:'Qual ação faz parte da prevenção do efeito projétil?',a:['Permitir entrada rápida de itens em emergências','Confiar apenas na aparência do objeto','Controlar acesso e verificar a compatibilidade de todos os equipamentos'],c:2,e:'Triagem, controle de acesso e verificação dos equipamentos são barreiras fundamentais.'}
+];
+let qi=0,score=0,answered=false;
+const qEl=document.getElementById('question'),aEl=document.getElementById('answers'),fb=document.getElementById('feedback'),next=document.getElementById('nextBtn'),restart=document.getElementById('restartBtn');
+function renderQ(){
+ answered=false;const d=quiz[qi];document.getElementById('qCount').textContent=`Pergunta ${qi+1} de ${quiz.length}`;
+ document.getElementById('score').textContent=`Acertos: ${score}`;document.getElementById('progressBar').style.width=`${qi/quiz.length*100}%`;
+ qEl.textContent=d.q;fb.textContent='';aEl.innerHTML='';
+ d.a.forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=v;b.addEventListener('click',()=>choose(i,b));aEl.appendChild(b)});
+ next.disabled=true;next.textContent=qi===quiz.length-1?'Ver resultado':'Próxima pergunta →';restart.style.display='none';
+}
+function choose(i,b){
+ if(answered)return;answered=true;const d=quiz[qi];
+ [...aEl.children].forEach((el,j)=>{el.disabled=true;if(j===d.c)el.classList.add('correct')});
+ if(i===d.c){score++;fb.textContent='Resposta correta! '+d.e}else{b.classList.add('wrong');fb.textContent='Vamos revisar. '+d.e}
+ document.getElementById('score').textContent=`Acertos: ${score}`;next.disabled=false;
+}
+next.addEventListener('click',()=>{
+ if(!answered)return;
+ if(qi<quiz.length-1){qi++;renderQ()}else{
+ document.getElementById('progressBar').style.width='100%';qEl.textContent=`Você acertou ${score} de ${quiz.length} questões!`;aEl.innerHTML='';
+ fb.textContent=score===quiz.length?'Excelente! Você compreendeu os principais conceitos.':'Revise as seções do site e tente novamente para consolidar o aprendizado.';
+ next.disabled=true;next.style.display='none';restart.style.display='inline-flex';
+ }
+});
+restart.addEventListener('click',()=>{qi=0;score=0;next.style.display='inline-flex';renderQ()});renderQ();
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
